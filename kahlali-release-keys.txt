@@ -1,0 +1,7 @@
+# Public keys that sign Kahlali container releases (kahlali-update.sh verifies the release manifest against these).
+# Format: one OpenSSH public key per line (<type> <base64> [comment]); a line "UNSET" means no key yet.
+# The same keys and their SHA256 fingerprints are listed in SECURITY.md ("Release signing key").
+# Check a key's fingerprint yourself: ssh-keygen -lf kahlali-release-keys.txt
+# While this file has no key, kahlali-update.sh refuses to update (it cannot tell a real release from a fake one).
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFi+Cy8eEtHc5bovidAzlH2odm27ucqGm6Q5DTF70MhC kahlali-release-1
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOk7YP6iQvx63jgDWb5Yf8Zsvl8X/8dRuDkFJUDBBsV0 kahlali-release-2

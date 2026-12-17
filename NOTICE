@@ -1,0 +1,9 @@
+Kahlali container — host tools and documentation
+Copyright (C) 2026 Hsin-Hsien Lee
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The container image itself is distributed separately (GitHub Releases / container registry) under the
+Kahlali Container Image License (LICENSE-IMAGE); it is not covered by this repository's license.
+The Kahlali name, logo, animations and wallpaper are not covered by any code license; see LICENSE-IMAGE
+section 6 and TRADEMARK.md.

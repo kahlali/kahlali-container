@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" font-family="'PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6470"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9661f"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="879" height="429" rx="14" fill="#ffffff" stroke="#d0d7de"/>
+<line x1="440" y1="24" x2="440" y2="406" stroke="#d0d7de" stroke-dasharray="4 6"/>
+<text x="220" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#57606a">一般 Android</text>
+<text x="690" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#d9661f">Kahlali</text>
+<rect x="120" y="72" width="200" height="56" rx="10" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="220" y="97" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">你的應用程式</text>
+<text x="220" y="117" text-anchor="middle" font-size="13" fill="#57606a">執行中</text>
+<line x1="220" y1="128" x2="220" y2="200" stroke="#5b6470" stroke-width="2" marker-end="url(#a)"/>
+<rect x="155.0" y="151" width="130" height="22" rx="4" fill="#ffffff"/>
+<text x="220" y="167" text-anchor="middle" font-size="13" fill="#57606a">崩潰或被系統結束</text>
+<rect x="120" y="204" width="200" height="60" rx="10" fill="#fff1f0" stroke="#cf222e"/>
+<text x="220" y="229" text-anchor="middle" font-size="16" font-weight="600" fill="#a40e26">✕ 不一定會回來</text>
+<text x="220" y="250" text-anchor="middle" font-size="13" fill="#a40e26">沒回來就要有人去點</text>
+<rect x="70" y="300" width="300" height="100" rx="10" fill="#ffffff" stroke="#8c959f" stroke-dasharray="6 5"/>
+<text x="220" y="328" text-anchor="middle" font-size="15" font-weight="600" fill="#24292f">自己寫的看門狗</text>
+<text x="220" y="352" text-anchor="middle" font-size="13" fill="#57606a">記憶體不夠時也可能被結束</text>
+<text x="220" y="378" text-anchor="middle" font-size="13" font-weight="600" fill="#a40e26">→ 沒有人把它們開回來</text>
+<rect x="590" y="72" width="200" height="56" rx="10" fill="#f6f8fa" stroke="#8c959f"/>
+<text x="690" y="97" text-anchor="middle" font-size="16" font-weight="600" fill="#24292f">你的應用程式</text>
+<text x="690" y="117" text-anchor="middle" font-size="13" fill="#57606a">執行中</text>
+<line x1="690" y1="128" x2="690" y2="200" stroke="#5b6470" stroke-width="2" marker-end="url(#a)"/>
+<rect x="600.0" y="151" width="180" height="22" rx="4" fill="#ffffff"/>
+<text x="690" y="167" text-anchor="middle" font-size="13" fill="#57606a">崩潰，或鎖定時被系統結束</text>
+<rect x="590" y="204" width="200" height="60" rx="10" fill="#fff4ec" stroke="#d9661f" stroke-width="2"/>
+<text x="690" y="229" text-anchor="middle" font-size="16" font-weight="600" fill="#9a3f0a">Kahlali 監督程式</text>
+<text x="690" y="250" text-anchor="middle" font-size="13" fill="#9a3f0a">系統的一部分</text>
+<path d="M590,234 C528,234 528,100 586,100" fill="none" stroke="#d9661f" stroke-width="2.5" marker-end="url(#o)"/>
+<text x="538" y="160" text-anchor="end" font-size="13" font-weight="700" fill="#9a3f0a">自動</text>
+<text x="538" y="178" text-anchor="end" font-size="13" font-weight="700" fill="#9a3f0a">重新啟動</text>
+<rect x="540" y="300" width="300" height="100" rx="10" fill="#ffffff" stroke="#d9661f" stroke-dasharray="6 5"/>
+<text x="690" y="328" text-anchor="middle" font-size="15" font-weight="600" fill="#24292f">🔒 鎖定時，切不到其他應用程式</text>
+<text x="690" y="352" text-anchor="middle" font-size="13" fill="#57606a">按返回 → 畫面停在應用程式裡</text>
+<text x="690" y="378" text-anchor="middle" font-size="13" fill="#57606a">按 Home → 只開唯讀主控台，再按返回就回來</text>
+</svg>

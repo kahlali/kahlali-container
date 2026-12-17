@@ -1,0 +1,193 @@
+Kahlali Container Image License
+Version 0.3, 2026-12-09
+
+Copyright (C) 2026 Hsin-Hsien Lee.
+
+This version applies to preview releases of the Kahlali container image
+until a newer version replaces it.
+
+
+1. Definitions
+
+"Image" means a Kahlali container image published by the copyright holder (for
+example in a container registry or as a GitHub Release asset), and any
+unmodified copy of it.
+
+"Kahlali Components" means the parts of the Image that were written by us and
+are not published under an open-source license: the Kahlali system agent and
+web console, the console app, the Kahlali system daemon, and their
+configuration files. In the Image's notice files
+(/system/etc/NOTICE.xml.gz), the files covered by this license are listed
+under "Kahlali image license".
+
+"Brand Assets" means the Kahlali name, logo and pangolin character, the boot
+animation, the web-console intro animation, the default wallpaper, and any
+file generated from them. In the notice files they are listed under
+"Kahlali brand assets".
+
+"Commercial Deployment" is defined in Section 3.
+
+"You" means the person or organisation using the Image.
+
+
+2. What you may do free of charge
+
+You may download, install, run and copy the Image, use the Kahlali Components
+in it, and redistribute unmodified copies of the Image, free of charge, for:
+
+  (a) evaluation, testing and benchmarking;
+  (b) learning, teaching and research;
+  (c) development, customisation, prototyping and demonstrations,
+      including developing and testing your own apps and products;
+  (d) any other non-commercial use,
+
+as long as the use is not a Commercial Deployment.
+
+When you redistribute the Image, keep it unmodified, including this file
+and the notice files, and do not charge for the Image itself.
+
+
+3. Commercial Deployment needs a separate agreement
+
+"Commercial Deployment" means using the Image, any Kahlali Component, or a
+system that includes them:
+
+  (a) in devices or systems that are sold, leased, rented or otherwise
+      provided to others for a fee, or that come with a product or service
+      provided to others for a fee;
+  (b) to provide a service to others for a fee, for example a hosted,
+      managed or subscription service, or devices that you operate on
+      behalf of a customer; or
+  (c) in a production environment, meaning use for real operations of a
+      business, public body or other organisation, rather than for
+      evaluation, development, testing, demonstration or learning; for
+      example devices installed in the field, in factories, shops,
+      vehicles or public places to do actual work.
+
+These are not Commercial Deployment, even inside a company: evaluation,
+development, testing, demonstrations to customers, and a time-limited
+pilot that is not used for real operations.
+
+A Commercial Deployment requires a separate written license agreement with
+the copyright holder. To ask for one, use the contact address in the README
+of the Kahlali container repository. If you are unsure whether your use is a
+Commercial Deployment, ask us before you deploy.
+
+
+4. Conditions
+
+You may not:
+
+  (a) remove or change copyright, license or attribution notices in the
+      Image;
+  (b) distribute modified Kahlali Components, or present a modified image as
+      an official Kahlali release;
+  (c) sell, rent or sublicense the Kahlali Components on their own, separate
+      from the Image.
+
+Nothing in this Section limits what you may do with the parts listed in
+Section 5.
+
+
+5. Parts this license does not restrict
+
+  (a) Open-source components. The Image contains software from the Android
+      Open Source Project and other open-source projects (for example
+      Mesa, and the Android System WebView based on Chromium). Each of them
+      is licensed to you under its own license, listed in
+      /system/etc/NOTICE.xml.gz and /vendor/etc/NOTICE.xml.gz in the Image.
+      This license does not limit any right those licenses give you. Where
+      a license (such as the GPL, LGPL or MPL) requires the corresponding
+      source code to be made available, it is published with each release
+      together with a written offer.
+  (b) Our code under open-source licenses. Code that we publish under
+      Apache-2.0, or under Apache-2.0 OR MIT, is licensed under those
+      licenses only, without the conditions of this license, also where a
+      copy of it is inside the Image. In the Image this includes the
+      container start-up programs, the system scripts and the external
+      camera and display services; their notice entries say Apache-2.0.
+      Our tools, SDK, sample app and porting kit repositories are licensed
+      as stated in each repository.
+  (c) Your own apps and data. We claim no rights in apps you install or in
+      data you create with the Image.
+
+
+6. Brand Assets
+
+The Brand Assets are not covered by any open-source license, and not by
+Section 2 either: only this Section applies to them.
+
+You may:
+  - use and redistribute the Brand Assets unmodified, as part of the Image;
+  - replace them with your own (boot animation, intro animation,
+    wallpaper, logo);
+  - turn off the boot animation or the intro animation;
+  - use the Kahlali logo (not the character) unmodified in articles,
+    tutorials, slides and videos that are about Kahlali itself, without
+    suggesting that we have endorsed them;
+  - use the name "Kahlali" in plain text to say truthfully that your product
+    or app runs on, or is compatible with, Kahlali.
+
+You may not modify, adapt, translate, or create derivative works of the
+Brand Assets, for any purpose, unless we have given you written permission.
+You may replace them with your own assets or turn the animations off.
+
+You also may not:
+  - distribute modified versions of the Brand Assets;
+  - use the Kahlali name, logo or character on a modified system or a derived
+    product in a way that suggests it is an official Kahlali release or
+    endorsed by us;
+  - use the Brand Assets for other products, services or promotion, other
+    than the logo use allowed above.
+
+If you build and ship your own system, remove the Kahlali name and logo and
+use your own product name. You may then say in plain text that it is based
+on Kahlali, as long as the Kahlali name is not part of your product name and you
+do not use the Kahlali logo or character. A separate written agreement with
+the copyright holder (for example a white-label license) may allow
+otherwise.
+
+The Kahlali Brand Asset Policy (BRANDING.md, linked from TRADEMARK.md in the
+Kahlali container repository) explains these
+rules in more detail; if it and this Section differ, this Section applies
+to the Image. Some Brand Assets were made with the help of generative AI
+tools; the release notes say which.
+
+
+7. No warranty
+
+The Image is a preview. It is provided "AS IS", without warranty of any
+kind, express or implied, including warranties of merchantability, fitness
+for a particular purpose, non-infringement, accuracy, availability or
+security, to the extent the law allows. You are responsible for deciding
+whether it is suitable for your use, and for the systems and data you use
+it with.
+
+
+8. Limitation of liability
+
+To the extent the law allows, the copyright holder is not liable for any
+indirect, incidental, special, consequential or punitive damages, or for
+loss of data, profits, revenue or business, arising from the Image or this
+license, even if advised of their possibility. Where liability cannot be
+excluded, it is limited to the amount you paid for the Image under this
+license, which for free use is zero. Some laws do not allow these limits;
+then they apply only as far as those laws allow.
+
+
+9. Termination
+
+If you break this license, your rights under it end automatically. They
+come back if you stop the breach within 30 days of becoming aware of it,
+unless we have told you in writing that they will not. Sections 5, 7, 8
+and 9 survive termination. Termination never affects the rights that
+open-source licenses give you for the components in Section 5.
+
+
+10. Other terms
+
+A separate written agreement with the copyright holder for Commercial
+Deployment takes precedence over this license for the use it covers. We may
+publish new versions of this license; each release of the Image says which
+version applies to it, and a new version does not take away rights you
+already have for an earlier release.

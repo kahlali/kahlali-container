@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/kahlali/kahlali-container/security/policy
+    about: Please do not open a public issue. Read SECURITY.md for how to report privately.
+  - name: Ask a question
+    url: https://github.com/kahlali/kahlali-container/discussions/categories/q-a
+    about: Questions about setup and usage go to Discussions (Q&A).
+  - name: Share what you built
+    url: https://github.com/kahlali/kahlali-container/discussions/categories/show-and-tell
+    about: Show your device or app in Discussions (Show and tell).
+  - name: Support options / 支援方式
+    url: https://github.com/kahlali/kahlali-container/blob/main/SUPPORT.md
+    about: What to expect, and where bugs, questions and security reports go.

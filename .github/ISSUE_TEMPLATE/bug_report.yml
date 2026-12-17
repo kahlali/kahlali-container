@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Bug report
+description: Something in the Kahlali container image or its host tools does not work as documented.
+labels: ["bug", "needs-info"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Please fill in every field you can; a report we can reproduce gets fixed first.
+        感謝回報。中文說明見 [SUPPORT.zh-TW.md](https://github.com/kahlali/kahlali-container/blob/main/SUPPORT.zh-TW.md)；欄位用中文填也可以。
+
+        **Security issue?** Do not file it here. Follow [SECURITY.md](https://github.com/kahlali/kahlali-container/blob/main/SECURITY.md) instead.
+        **A question rather than a bug?** Ask in [Discussions](https://github.com/kahlali/kahlali-container/discussions).
+
+        Before you paste anything, remove the admin password, adb private keys, tokens, IP and MAC addresses, Wi-Fi names, serial numbers and account names.
+
+  - type: input
+    id: build_id
+    attributes:
+      label: Build ID
+      description: |
+        Inside the container: `adb shell getprop ro.cel.os.build_id`. In the web console: **System › About › Build number**.
+        If it prints nothing (older preview images), give `adb shell getprop ro.cel.os.version` and the image tag you pulled instead.
+      placeholder: "1.0.0-dev.123.gabcdef0"
+    validations:
+      required: true
+
+  - type: input
+    id: image_tag
+    attributes:
+      label: Image tag or digest
+      description: "The image you ran, e.g. from `docker ps --format '{{.Image}}'`."
+      placeholder: "ghcr.io/kahlali/kahlali-container:<tag>"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host platform
+      description: Where the container runs. "Trial" hosts are for trying Kahlali, not for deployment.
+      options:
+        - RUBIK Pi 3 (official Ubuntu 24.04 image)
+        - Raspberry Pi 5 (Raspberry Pi OS)
+        - Other arm64 Linux board (name it under "Host details")
+        - x86_64 Linux PC (trial)
+        - macOS (trial)
+        - Other (name it under "Host details")
+    validations:
+      required: true
+
+  - type: textarea
+    id: host_details
+    attributes:
+      label: Host details
+      description: |
+        Board or computer model, host OS and kernel (`uname -r`), Docker version (`docker version --format '{{.Server.Version}}'`).
+        Please also attach the host check: `sudo sh host-preflight.sh --json`.
+      render: text
+    validations:
+      required: false
+
+  - type: dropdown
+    id: android_base
+    attributes:
+      label: Android base
+      description: "`adb shell getprop ro.build.version.release`"
+      options:
+        - "16"
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from `docker run` (or the last step that still worked). Exact commands help most.
+      placeholder: |
+        1. docker run ...
+        2. Open the console, go to ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead. Error messages and screenshots are welcome (check them for personal data first).
+    validations:
+      required: true
+
+  - type: textarea
+    id: diag
+    attributes:
+      label: Diagnostic bundle or logs
+      description: |
+        If your image has it, download **System › Diagnostic bundle** in the web console and attach the file here. It masks addresses, names and tokens before it is packed; look through it before you upload.
+        Otherwise attach `host-preflight.sh --json` and the relevant part of `docker logs kahlali`, with the line containing the initial admin password removed:
+        `docker logs kahlali 2>&1 | grep -v "initial admin password"`
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Personal data
+      options:
+        - label: I have removed or masked passwords, keys, tokens, IP and MAC addresses, Wi-Fi names, serial numbers and account names from everything I attached.
+          required: true

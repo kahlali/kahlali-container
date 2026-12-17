@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Feature request
+description: Suggest a change that helps managed apps on a device get running again automatically when they crash or hang.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Kahlali has one goal: **when managed apps on a device crash or hang, Kahlali gets them running again automatically, whether there is one managed app or several.** Requests that serve this goal are welcome; others may be closed as `out-of-scope` (see [CONTRIBUTING.md](https://github.com/kahlali/kahlali-container/blob/main/CONTRIBUTING.md)).
+        中文說明見 [SUPPORT.zh-TW.md](https://github.com/kahlali/kahlali-container/blob/main/SUPPORT.zh-TW.md)；欄位用中文填也可以。
+
+        Open-ended ideas fit better in [Discussions › Ideas](https://github.com/kahlali/kahlali-container/discussions).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the situation on your device, not the solution yet. What goes wrong or takes too long today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried or considered?
+      description: Workarounds you use today, or other ways to solve it.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Managed app supervision (restart, lock mode)
+        - Web console
+        - Container and host setup
+        - Updates and roll-back
+        - SDK / API
+        - Documentation
+        - Other
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on this myself (please open the issue first and wait for a reply before a large pull request).
+          required: false
