@@ -162,7 +162,7 @@ The password is printed once, on the first start of a new volume. The console an
 ssh -N -L 8080:127.0.0.1:8080 -L 5555:127.0.0.1:5555 <user>@<the board>
 ```
 
-Open <http://127.0.0.1:8080> on that computer and sign in as `admin` with the password. Set a new password (this is required), then finish the setup wizard. Its license step shows that you already accepted the license with `CEL_ACCEPT_LICENSE`. When you reach the console after the wizard, the memory card on the overview may be yellow, **Warning** (we saw 92%, 1.38 G of 1.50 G). That is normal with the 1.5 GB limit of step 6; no app was ended. If you later forget the password, or press **Reset Kahlali settings** in the console, see [Password reset](running.md#password-reset). The folder it needs is already mounted (step 6).
+Open <http://127.0.0.1:8080> on that computer and sign in as `admin` with the password. Set a new password (this is required), then finish the setup wizard. Its license step shows that you already accepted the license with `CEL_ACCEPT_LICENSE`. When you reach the console after the wizard, the memory card on the overview may be yellow, **Warning** (we saw 92%, 1.38 G of 1.50 G). That is expected with the 1.5 GB limit of step 6, and no app was ended. The limit is the setting we ran the demo with, not a sizing recommendation for your own app. If you later forget the password, or press **Reset Kahlali settings** in the console, see [Password reset](running.md#password-reset). The folder it needs is already mounted (step 6).
 
 ## 8. Check that it works
 
