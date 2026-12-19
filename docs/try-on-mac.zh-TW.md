@@ -8,7 +8,7 @@ Kahlali 需要 binder。binder 是 Linux kernel 裡的一部分，Android 的程
 
 ## 需要準備
 
-在 Mac 上，跑容器的**主機**是 colima 在第 2 步開的 Linux VM。**你的電腦**就是這台 Mac：colima、adb、scrcpy 和瀏覽器都在 Mac 上跑。每一項都附安裝指令。就算你覺得已經裝了，也照樣執行：Homebrew 和 `apt` 不會重裝已經裝好的套件；有新版時，會順便升級。「版本」欄寫「實測」的，是我們用的版本，不是最低要求。
+在 Mac 上，跑容器的**主機**是 colima 在第 2 步開的 Linux VM。**你的電腦**就是這台 Mac：colima、adb、scrcpy 和瀏覽器都在 Mac 上跑。每一項都附安裝指令。已經裝好的工具，可以跳過那一行。有新版時，Homebrew 和 `apt` 會順便升級套件。「版本」欄寫「實測」的，是我們用的版本，不是最低要求。
 
 ### 主機要有（colima 的 VM）
 
@@ -177,6 +177,7 @@ docker context use NAME              # NAME = the one you used before, from the 
 | `docker` 連不到 daemon | `colima status --profile kahlali`；VM 沒在跑就 `colima start --profile kahlali`。 |
 | 檢查回報缺 binder | 回第 3 步：`modprobe` 要在 **VM 裡**跑（`colima ssh --profile kahlali`），不是在 Mac 上。 |
 | 主控台打不開 | 在 Mac 上 `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080` 要印 `200`。不是的話等它開完機（第 7 步：`sys.boot_completed` 印出 `1`）。 |
+| 8080 或 5555 已經被佔用（`docker run` 顯示 `address already in use`） | 只改 `-p` 左邊的數字，例如 `-p 127.0.0.1:18080:8080`，然後在 Mac 上開 `http://127.0.0.1:18080`。改的是 5555 的話，例如改成 15555，第 7 步的 `adb connect`、`adb -s`、`scrcpy -s` 也要換成 `127.0.0.1:15555`。 |
 | 改了開機選項之後 Android 一直重新啟動（log 有 `Kernel configs could not be fetched`） | 預設指令被當成一個參數送進 Docker。Mac 預設的 shell 是 zsh，它不會把 `$CMD` 這種變數拆成多個字。請把 `$(docker image inspect …)` 那段直接寫在 `docker run` 那一行，像[命令列](running.zh-TW.md#命令列開機選項)的例子；或改在 bash 裡跑。 |
 | `docker network disconnect`／`connect` 之後容器沒有網路 | 容器執行中先 `disconnect` 再 `connect` 會失敗（`failed to set gateway`）。請在容器停著時換網路：`docker stop kahlali`，再 `docker network connect …`，然後 `docker start kahlali`。 |
 | `adb` 顯示 `unauthorized` | `docker logs kahlali 2>&1 \| grep "Kahlali adb"`：有 `WARNING` 就是金鑰沒送進去（檢查 `$(cat …)` 的路徑）。否則是你給容器的金鑰不是這台 Mac 的。用正確的 `adbkey.pub` 重建容器（`docker rm -f kahlali`，再做一次第 5 步）；`kahlali-data` 裡的資料會保留。 |

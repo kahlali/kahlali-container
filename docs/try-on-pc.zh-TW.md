@@ -6,7 +6,7 @@
 
 ## 需要準備
 
-會用到兩台機器，也可以是同一台：跑容器的**主機**（就是這台 PC），以及**你的電腦**，也就是連線用、跑 adb、scrcpy 和瀏覽器的那台。每一項都附安裝指令。就算你覺得已經裝了，也照樣執行：`apt install` 不會重裝已經裝好的套件；有新版時，會順便升級。「版本」欄寫「實測」的，是我們用的版本，不是最低要求。
+會用到兩台機器，也可以是同一台：跑容器的**主機**（就是這台 PC），以及**你的電腦**，也就是連線用、跑 adb、scrcpy 和瀏覽器的那台。每一項都附安裝指令。已經裝好的工具，可以跳過那一行。如果主機上還跑著其他服務，要注意：有新版時，`apt install` 會順便升級套件。「版本」欄寫「實測」的，是我們用的版本，不是最低要求。
 
 ### 主機要有（這台 PC）
 
@@ -181,6 +181,7 @@ docker start kahlali                 # start again
 docker rm -f kahlali                 # remove the container (the volume stays)
 docker volume rm kahlali-data        # delete apps, settings and the admin account too: cannot be undone
 sudo rm -r /var/lib/kahlali/kahlali     # delete the password-reset folder from step 5 too
+sudo rmdir /var/lib/kahlali             # and its empty parent folder (skip if other containers on this host use it)
 docker image rm ghcr.io/kahlali/kahlali-container:1.1.0-a16-user   # delete the image too (frees about 3.1 GB; docker pull brings it back)
 ```
 
@@ -194,5 +195,6 @@ docker image rm ghcr.io/kahlali/kahlali-container:1.1.0-a16-user   # delete the 
 | 「Ubuntu 6.8/6.11 binder bug」是 `MISSING` | 這個 kernel 沒用 `CONFIG_INIT_STACK_ALL_ZERO=y` 編；Android 行程會隨機崩潰，映像無法繞過。改用 Ubuntu generic kernel，或照 `fix:` 那行改 kernel。 |
 | 找不到「initial admin password」那行 | 這不是新 volume：密碼在它第一次啟動時就印過了。忘了的話見[密碼重設](running.zh-TW.md#密碼重設)。 |
 | 主控台打不開 | 在主機上 `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080` 要印 `200`。不是的話等它開完機（第 7 步：`sys.boot_completed` 印出 `1`）。從另一台電腦連的話，確認 SSH 通道還開著。 |
+| 8080 或 5555 已經被佔用（`docker run` 顯示 `address already in use`） | 只改 `-p` 左邊的數字，例如 `-p 127.0.0.1:18080:8080`。然後開 `http://127.0.0.1:18080`，SSH 通道兩邊也用同一個數字：`-L 18080:127.0.0.1:18080`。改的是 5555 的話，例如改成 15555，通道也照樣改，第 7 步的 `adb connect`、`adb -s`、`scrcpy -s` 也要換成 `127.0.0.1:15555`。 |
 | `docker network disconnect`／`connect` 之後容器沒有網路 | 容器執行中先 `disconnect` 再 `connect` 會失敗（`failed to set gateway`）。請在容器停著時換網路：`docker stop kahlali`，再 `docker network connect …`，然後 `docker start kahlali`。 |
 | `adb` 顯示 `unauthorized` | `docker logs kahlali 2>&1 \| grep "Kahlali adb"`：有 `WARNING` 就是金鑰沒送進去（檢查 `$(cat …)` 的路徑）。否則是你給容器的金鑰不是跑 adb 那台電腦的。用正確的 `adbkey.pub` 重建容器（`docker rm -f kahlali`，再做一次第 5 步）；`kahlali-data` 裡的資料會保留。 |

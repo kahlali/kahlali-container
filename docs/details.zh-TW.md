@@ -144,7 +144,7 @@ sudo sh host-preflight.sh | grep -A1 -E 'socket diagnostics|tc actions'
 
 ### 需要準備
 
-會用到兩台機器，也可以是同一台：跑容器的**主機**（RUBIK Pi 3），以及**你的電腦**，也就是連線用、跑 adb、scrcpy 和瀏覽器的那台。每一項都附安裝指令。就算你覺得已經裝了，也照樣執行：`apt install` 不會重裝已經裝好的套件；有新版時，會順便升級。「版本」欄寫「實測」的，是我們用的版本，不是最低要求。硬體、磁碟和網路的需求見[需求](#需求)。
+會用到兩台機器，也可以是同一台：跑容器的**主機**（RUBIK Pi 3），以及**你的電腦**，也就是連線用、跑 adb、scrcpy 和瀏覽器的那台。每一項都附安裝指令。已經裝好的工具，可以跳過那一行。如果主機上還跑著其他服務，要注意：有新版時，`apt install` 會順便升級套件。「版本」欄寫「實測」的，是我們用的版本，不是最低要求。硬體、磁碟和網路的需求見[需求](#需求)。
 
 **主機要有（RUBIK Pi 3）。** 照板子廠商的說明裝好官方 Ubuntu 24.04 映像。你的帳號要能用 `sudo`。
 
@@ -225,7 +225,7 @@ docker logs kahlali 2>&1 | grep "initial admin password"
 
 **4. 打開主控台。** 打開 `http://127.0.0.1:8080`，用 `admin` 和這組密碼登入。接著設定新密碼（一定要設），再完成首次設定精靈。精靈的「授權條款」步驟會顯示你已經用 `CEL_ACCEPT_LICENSE` 同意過，按一下就能看全文。之後的映像如果帶了新版授權條款，主控台頂端會出現提示列，附上變更摘要。設備會照常運作，只有 admin 能同意新版。之後如果忘了密碼，或在主控台按了「重設 Kahlali 設定」，見[密碼重設](running.zh-TW.md#密碼重設)。需要的資料夾在第 2 步已經掛好了。
 
-**5. 安裝你的應用程式並[鎖定](#鎖定模式)。** 設定精靈做完，設備就已經鎖定了，畫面是全螢幕網頁和內建的展示頁（[畫面長怎樣](../README.zh-TW.md#鎖定之後的畫面)）。畫面會先出現「要離開鎖定」的說明，按「我知道了」把它關掉；橘色測試圓鈕在左上角。你的應用程式會取代這一頁。可以在主控台上傳 APK：到 **應用 › 受管應用程式**，在「已安裝的應用程式」卡片按「上傳 APK 安裝或更新」，並勾選「裝好後設為受管應用程式並鎖定」。設備會維持鎖定，畫面換成你的應用程式。也可以用 adb：
+**5. 安裝你的應用程式並[鎖定](#鎖定模式)。** 設定精靈做完，設備就已經鎖定了，畫面是全螢幕網頁和內建的展示頁（[畫面長怎樣](../README.zh-TW.md#鎖定之後的畫面)）。橘色測試圓鈕在左上角。你的應用程式會取代這一頁。可以在主控台上傳 APK：到 **應用 › 受管應用程式**，在「已安裝的應用程式」卡片按「上傳 APK 安裝或更新」，並勾選「裝好後設為受管應用程式並鎖定」。設備會維持鎖定，畫面換成你的應用程式。也可以用 adb：
 
 ```sh
 adb connect 127.0.0.1:5555
@@ -473,7 +473,7 @@ Kahlali（念法 *KAH-lah-lee*）由兩個台語詞素組成：甲 *kah* 是鱗�
 - 要在這個映像上分析自己的應用程式（Android Studio Profiler、heap dump），請安裝可偵錯（debuggable）版本，例如 Android Studio 預設建置的 debug 版。只宣告 `<profileable android:shell="true"/>` 的 release 版，只能用 Android 開放給 profileable 應用程式的部分分析功能，不包含 heap dump。
 - **忘了 admin 密碼，或按了「重設 Kahlali 設定」？** 照快速開始啟動的容器，bootstrap 目錄已經掛在 `/cel/bootstrap`。這個工具跟 `host-preflight.sh` 一樣下載：`curl -fsSLO https://github.com/kahlali/kahlali-container/releases/latest/download/kahlali-bootstrap-pw.sh`。然後用 `sudo bash kahlali-bootstrap-pw.sh --dir /var/lib/kahlali/kahlali/bootstrap` 放一組一次性密碼。用它登入後，必須設定新密碼。沒掛這個目錄就啟動的容器，要先在同一個 volume 上重建，`kahlali-data` volume 會保留你的應用程式和資料。細節見 [docs/running.zh-TW.md](running.zh-TW.md#密碼重設)。
 - 照範例把埠綁在 `127.0.0.1`。用 `-p` 開出去的埠會繞過 ufw 等主機防火牆。要遠端連線，請用 SSH 轉埠。主控台在這些埠上走的是明文 HTTP。
-- 預覽映像用 AOSP 測試金鑰簽章。這組金鑰是公開的，任何人都能做出通過同樣 Android 簽章檢查的映像，所以預覽映像不能直接商用。有商用客製需求，請[找我們](#合作)，簽章金鑰也在那時一起談定。自己重新簽章映像也行不通，因為這一版沒有 OS 原始碼，[LICENSE-IMAGE](../LICENSE-IMAGE)（英文，第 4 節）也不允許散布修改過的 Kahlali 元件。
+- 預覽映像用 Kahlali 社群金鑰（憑證 `O=Kahlali, CN=Kahlali Community`）簽章，不是 AOSP 測試金鑰。每一份預覽映像用的都是同一組金鑰，不能拿來代替產品自己的簽章金鑰，所以預覽映像不能直接商用。有商用客製需求，請[找我們](#合作)，簽章金鑰也在那時一起談定。自己重新簽章映像也行不通，因為這一版沒有 OS 原始碼，[LICENSE-IMAGE](../LICENSE-IMAGE)（英文，第 4 節）也不允許散布修改過的 Kahlali 元件。
 - 漏洞請私下通報，見 [SECURITY.zh-TW.md](../SECURITY.zh-TW.md)。
 
 ## 合作

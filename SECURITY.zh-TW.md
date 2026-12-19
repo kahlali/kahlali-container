@@ -79,7 +79,7 @@ ssh-keygen -lf kahlali-release-keys.txt
 
 - **網頁主控台是明文 HTTP。**請照 README 只綁 `127.0.0.1`，遠端用 SSH 轉埠。
 
-- **以 AOSP 測試金鑰簽章。**任何人都能做出簽章檢查上看起來相同的映像。預覽映像不能直接商用；有商用客製需求，請聯絡我們（見[合作](docs/details.zh-TW.md#合作)），簽章金鑰在那時一起談定。自己重簽映像行不通（這一版沒有 OS 原始碼；LICENSE-IMAGE 第 4 節）。
+- **以共用的社群金鑰簽章。**映像用 Kahlali 社群金鑰（`O=Kahlali, CN=Kahlali Community`）簽章，不是 AOSP 測試金鑰。每一份預覽映像用的都是同一組金鑰，不是每個產品各自的金鑰。預覽映像不能直接商用；有商用客製需求，請聯絡我們（見[合作](docs/details.zh-TW.md#合作)），簽章金鑰在那時一起談定。自己重簽映像行不通（這一版沒有 OS 原始碼；LICENSE-IMAGE 第 4 節）。
 
 - **安全修補等級字串不一定反映實際收錄的修補。**Android 16 基底跟隨 AOSP 安全分支；release notes 會寫明涵蓋到哪一期公告。
 

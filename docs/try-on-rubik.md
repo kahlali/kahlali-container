@@ -144,7 +144,7 @@ scrcpy names the device `Kahlali Container on RUBIK Pi 3 (Android 16)`. `-s` pic
 
 ## 7. Try the test button, then switch to the sample app
 
-1. After the setup wizard in step 5, the device is locked to a full-screen web page with a built-in demo page. A note, **To leave lock mode**, shows first; press **Got it** to close it. The orange test button is in the top-left corner.
+1. After the setup wizard in step 5, the device is locked to a full-screen web page with a built-in demo page. The orange test button is in the top-left corner.
 2. Tap the orange test button and choose **End process**. The page closes and Kahlali brings it back. On our board that took about 1.6 seconds, and the button showed 1.7 seconds.
 3. Open the button again, choose **Freeze it** and tap the page. Android decides the page is not responding, and Kahlali brings it back without the Android dialog. On our board the page was back about 7 seconds after the tap.
 4. For the camera in step 8 you need the sample app. In the console, go to **Apps › Managed app**. On the **Sample app** card, press **Use the sample app (replaces the web page)**, then **OK**. The device stays locked and now shows the sample app.
@@ -196,7 +196,7 @@ After `docker stop` and `docker start`, our board came back with the same app, s
 | `docker: permission denied` | You have not logged out and back in after `usermod -aG docker` (step 1). |
 | No "initial admin password" line | The volume is not new: the password was printed on its first start. If you have lost it, see [Password reset](running.md#password-reset). |
 | The console does not load | On the board, `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080` must print `200`. If not, wait for the boot to finish (step 6). On the other computer, check that the SSH tunnel is still open. |
-| Port 8080 or 5555 is already in use (`docker run` says `address already in use`) | Change only the left number of `-p`, for example `-p 127.0.0.1:18080:8080`. Then open `http://127.0.0.1:18080`, and use the same number on both sides of the SSH tunnel: `-L 18080:127.0.0.1:18080`. |
+| Port 8080 or 5555 is already in use (`docker run` says `address already in use`) | Change only the left number of `-p`, for example `-p 127.0.0.1:18080:8080`. Then open `http://127.0.0.1:18080`, and use the same number on both sides of the SSH tunnel: `-L 18080:127.0.0.1:18080`. If you change 5555, for example to 15555, change the tunnel the same way and use `127.0.0.1:15555` in step 6 too: `adb connect`, `adb -s` and `scrcpy -s`. |
 | `adb` says `unauthorized` | `docker logs kahlali 2>&1 \| grep "Kahlali adb"`: with a `WARNING`, no key arrived. Otherwise the key you gave the container is not the key of the computer that runs adb. Recreate the container with the right key (`docker rm -f kahlali`, then step 4 again); your data in `kahlali-data` stays. |
 | The camera page shows no picture | The camera must be plugged in before the container starts, and no other container may be using it. `sudo fuser /dev/video0` does not see programs inside a container; to check whether anything has the camera open, run `sudo find /proc/[0-9]*/fd -lname '/dev/video*' 2>/dev/null` on the board. Any line it prints means a program has it open; stop the other Kahlali containers first. |
 
