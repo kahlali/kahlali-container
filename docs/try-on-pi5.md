@@ -38,7 +38,7 @@ You use two machines: the **host** that runs the container (the Raspberry Pi 5),
 | A web browser | Any current browser | — |
 | Python 3, only to check an APK (step 10) | Linux: `sudo apt install python3`. macOS: `xcode-select --install` | 3.6 or later; standard library only |
 
-Our test board already had Raspberry Pi OS and Docker installed, and the boot options of step 2 already set. We did not repeat those parts from an empty card. Every other step on this page we ran on that board on 2026-12-12, with a pre-release test build.
+Our test board already had Raspberry Pi OS and Docker installed, and the boot options of step 2 already set. We did not repeat those parts from an empty card. Every other step on this page we ran on that board on 2026-12-20, with the public 1.1.0 release.
 
 ## 1. Check the board
 
