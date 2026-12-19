@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 name: Bug report
 description: Something in the Kahlali container image or its host tools does not work as documented.
-labels: ["bug", "needs-info"]
+labels: ["bug"]
 body:
   - type: markdown
     attributes:

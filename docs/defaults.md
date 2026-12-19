@@ -94,7 +94,7 @@ Two terms appear in this table. **Maintenance mode** is a temporary state for a 
 | A computer whose adb key was not passed at start asks for USB debugging: `auto` = refused in the container (add computers with the adb keys you pass at start, see [adb keys](running.md#adb-keys)); `deny` = refused; `allow` = allowed and remembered; `allow_once` = allowed this time; `system` = the Android dialog decides | `prompt_adb` | `auto` | `auto`, `deny`, `allow`, `allow_once`, `system` |
 | Maintenance mode ends by itself and the device locks again after this many minutes without input on the device screen and without changes from the console (`0` = never) | `maint_idle_min` | `30` | `0`–`1440` |
 | Before it ends, the device screen counts down this many seconds; any input keeps maintenance going | `maint_idle_grace_sec` | `60` | `10`–`600` |
-| How many times the device screen shows how to leave lock mode when it locks (`0` = never) | `lock_hint_times` | `1` (release images: `0`; ticking *Show a hint on the device* when you lock shows it anyway) | `0`–`10` |
+| How many times the device screen shows how to leave lock mode when it locks (`0` = never) | `lock_hint_times` | `1` (release images: `0`; ticking *Show the tip on the device (how to leave lock mode)* when you lock shows it anyway) | `0`–`10` |
 | Maintenance escape: tapping a corner of the device screen opens a sign-in screen on the device; a local account that is accepted there enters maintenance mode | `escape_enabled` | `1` | `0`, `1` |
 | Which corner (in the current screen orientation) | `escape_corner` | `top_right` | `top_right`, `top_left`, `bottom_right`, `bottom_left` |
 | Size of the corner area, in dp (a square) | `escape_zone_dp` | `48` | `32`–`160` |

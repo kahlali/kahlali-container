@@ -28,6 +28,18 @@ Kahlali 是小型專案。這頁說明各種訊息該送到哪裡，以及可以
 3. 找到建置編號：`adb shell getprop ro.cel.os.build_id`，或網頁主控台 **系統 › 關於 › 建置編號**。較舊的映像：`adb shell getprop ro.cel.os.version` 加上映像 tag。
 4. 貼上或附加任何內容前，拿掉 admin 密碼、adb 私鑰、token、IP 與 MAC 位址、Wi-Fi 名稱、序號與帳號名稱。映像有主控台診斷包功能時會自動遮蔽這些；上傳前仍請自己看一遍。
 
+### 主控台打不開時
+
+建置編號和 log 一樣可以在主機上拿到（容器不叫 `kahlali` 的話換成你的容器名稱）：
+
+```sh
+docker inspect kahlali --format '{{index .Config.Labels "io.lali.build_id"}}'   # 建置編號
+docker inspect kahlali --format '{{.Config.Image}}  {{.State.Status}}'         # 映像與狀態
+docker logs --since 10m kahlali 2>&1 | grep -v "initial admin password"       # 最近 10 分鐘的 log
+```
+
+貼上 log 前，一樣照第 4 點檢查一遍。
+
 ## 商業協助
 
 特定板子、應用程式或部署的協助不在社群支援範圍內，見[詳細說明](docs/details.zh-TW.md#合作)的「合作」一節。

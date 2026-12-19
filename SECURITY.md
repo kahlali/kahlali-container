@@ -4,12 +4,12 @@
 
 ## Reporting a vulnerability
 
-Please **do not** open a public issue. Use either:
+Please **do not** open a public issue. Report it privately:
 
-- GitHub private vulnerability reporting ("Report a vulnerability" on the Security tab of the affected repository), or
-- Email **security@kahlali.org**. We do not publish a PGP key yet; if you need encrypted mail, say so in a first message without details and we will arrange it.
+- **Preferred:** GitHub private vulnerability reporting ("Report a vulnerability" on the Security tab of the affected repository).
+- **If you do not use GitHub:** email **security@kahlali.org**. We do not publish a PGP key yet; if you need encrypted mail, say so in a first message without details and we will arrange it.
 
-Include the image version (container tag, or `getprop ro.cel.os.version` inside the container), the host (`host-preflight.sh --json`), steps to reproduce, and the impact you see. **Do not include the admin password or adb private keys.**
+Include the build ID (`adb shell getprop ro.cel.os.build_id`, or **System › About › Build number** in the web console; older images: `adb shell getprop ro.cel.os.version` plus the image tag), the host (`host-preflight.sh --json`), steps to reproduce, and the impact you see. **Do not include the admin password or adb private keys.**
 
 What to expect:
 - We read every report. Kahlali is maintained by one person, so there is **no guaranteed time** for a reply, an assessment or a fix.

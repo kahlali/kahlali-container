@@ -28,6 +28,18 @@ Ideas go to [Discussions › Ideas](https://github.com/kahlali/kahlali-container
 3. Find your build ID: `adb shell getprop ro.cel.os.build_id`, or **System › About › Build number** in the web console. Older images: `adb shell getprop ro.cel.os.version` plus the image tag.
 4. Remove the admin password, adb private keys, tokens, IP and MAC addresses, Wi-Fi names, serial numbers and account names from anything you paste or attach. The console's diagnostic bundle masks these automatically when your image has it; look through the file anyway before uploading.
 
+### If the console won't open
+
+You can still get the build ID and the logs on the host (use your container's name if it is not `kahlali`):
+
+```sh
+docker inspect kahlali --format '{{index .Config.Labels "io.lali.build_id"}}'   # build ID
+docker inspect kahlali --format '{{.Config.Image}}  {{.State.Status}}'         # image and state
+docker logs --since 10m kahlali 2>&1 | grep -v "initial admin password"       # last 10 minutes of the log
+```
+
+Check the log for the items in step 4 before you paste it.
+
 ## Commercial help
 
 Help with a specific board, app or deployment is outside community support. See *Working with us* in [Kahlali in detail](docs/details.md#working-with-us).

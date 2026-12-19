@@ -4,12 +4,12 @@
 
 ## 通報漏洞
 
-請**不要**開公開 issue，改用：
+請**不要**開公開 issue，改用私下通報：
 
-- GitHub 私密漏洞通報（受影響 repo 的 Security 分頁上的「Report a vulnerability」），或
-- 寫信到 **security@kahlali.org**。目前沒有公開 PGP 金鑰；需要加密通訊的話，先寄一封不含細節的信告知，我們再安排。
+- **優先：**GitHub 私密漏洞通報（受影響 repo 的 Security 分頁上的「Report a vulnerability」）。
+- **沒有用 GitHub 的話：**寫信到 **security@kahlali.org**。目前沒有公開 PGP 金鑰；需要加密通訊的話，先寄一封不含細節的信告知，我們再安排。
 
-請附映像版本（容器標籤，或在容器內執行 `getprop ro.cel.os.version`）、主機資訊（`host-preflight.sh --json`）、重現步驟與你看到的影響。**不要附 admin 密碼或 adb 私鑰。**
+請附建置編號（`adb shell getprop ro.cel.os.build_id`，或網頁主控台 **系統 › 關於 › 建置編號**；較舊的映像：`adb shell getprop ro.cel.os.version` 加上映像 tag）、主機資訊（`host-preflight.sh --json`）、重現步驟與你看到的影響。**不要附 admin 密碼或 adb 私鑰。**
 
 處理方式：
 - 每一份通報我們都會讀。Kahlali 由一個人維護，所以回覆、評估和修補都**不保證時間**。

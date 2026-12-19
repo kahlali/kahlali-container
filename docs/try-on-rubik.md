@@ -144,7 +144,7 @@ scrcpy names the device `Kahlali Container on RUBIK Pi 3 (Android 16)`. `-s` pic
 
 ## 7. Try the test button, then switch to the sample app
 
-1. After the setup wizard in step 5, the device is locked to a full-screen web page with a built-in demo page. The orange test button is in the top-left corner.
+1. After the setup wizard in step 5, the device is locked to a full-screen web page with a built-in demo page. The orange test button is in the top-left corner. Its menu also has **Unlock**, which is how you leave lock mode ([what you see](../README.md#what-you-see-when-the-device-is-locked)).
 2. Tap the orange test button and choose **End process**. The page closes and Kahlali brings it back. On our board that took about 1.6 seconds, and the button showed 1.7 seconds.
 3. Open the button again, choose **Freeze it** and tap the page. Android decides the page is not responding, and Kahlali brings it back without the Android dialog. On our board the page was back about 7 seconds after the tap.
 4. For the camera in step 8 you need the sample app. In the console, go to **Apps › Managed app**. On the **Sample app** card, press **Use the sample app (replaces the web page)**, then **OK**. The device stays locked and now shows the sample app.
