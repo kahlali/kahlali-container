@@ -376,7 +376,7 @@ The [Sample app](https://github.com/kahlali/kahlali-sample) runs a real detector
 
 ### Measured speed in the container
 
-We measured the sample app's camera detection on a pre-release test build on 2026-12-12. Inference ran on the CPU (XNNPACK); the sample app does not use the GPU or NPU. The model is EfficientDet-Lite0 (trained on COCO), and the USB camera delivered 640×480. The time counts model inference only, for each frame, not capture or drawing. The numbers come from the sample app's demo dashboard: once its log is turned on, the sample app writes one line of per-frame inference times to logcat every 10 seconds; the numbers below are the median of seven such windows, about 70 seconds in all.
+We measured the sample app's camera detection on a pre-release test build on 2026-12-12. Inference ran on the CPU (XNNPACK); the sample app does not use the GPU or NPU. The model is EfficientDet-Lite0 (trained on COCO, uint8 input at 320×320), and the USB camera delivered 640×480. The time counts model inference only, for each frame, not capture or drawing. The numbers come from the sample app's demo dashboard: once its log is turned on, the sample app writes one line of per-frame inference times to logcat every 10 seconds; the numbers below are the median of seven such windows, about 70 seconds in all.
 
 On 2026-12-16 we measured the Raspberry Pi 5 again on a later test build, with the same result (half under about 23 ms, 9 in 10 under about 29 ms). Meanwhile the whole loop ran at about 8 frames a second, limited by the camera: our USB camera sends only about 8 frames a second.
 
