@@ -21,7 +21,7 @@ Kahlali 本身不在手機上跑。在一般 Android 手機上能試的，是 **
 |---|---|---|
 | git | Ubuntu：`sudo apt install git`。macOS：`xcode-select --install` | — |
 | JDK | Android Studio 內附一份。沒裝 Android Studio 的話：Ubuntu `sudo apt install openjdk-17-jdk`，macOS `brew install openjdk@17` | 17 以上。我們用 JDK 25 建置 |
-| Android SDK 元件 | Android Studio 的 SDK Manager，或 `sdkmanager` 指令（在下面） | Platform 36、NDK 28.2.13676358（建置指定要這一版）、CMake 3.22.1（我們用這一版建置）、build-tools、Platform-Tools。裝好約 3.2 GB |
+| Android SDK 元件 | Android Studio 的 SDK Manager，或 `sdkmanager` 指令（在下面） | Platform 36、NDK 28.2.13676358（建置指定要這一版）、CMake 3.22.1（我們用這一版建置）、build-tools、Platform-Tools。裝好約 3.4 GB |
 | 告訴 Gradle SDK 在哪 | macOS 用 `export ANDROID_HOME=$HOME/Library/Android/sdk`，Linux 用 `export ANDROID_HOME=$HOME/Android/Sdk`（Android Studio 預設的資料夾）；或在 `local.properties` 寫 `sdk.dir=…` | — |
 | adb | 在上面的 Platform-Tools 裡。確認：`adb version` | 實測：37.0.0 |
 
@@ -36,7 +36,7 @@ mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/late
   "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1" "platform-tools"
 ```
 
-執行前，請先讀 [Android SDK 條款](https://developer.android.com/studio/terms)。現行的命令列工具（2026 年 12 月確認，24.0 版）裡，`sdkmanager` 會把工作交給較新的 [Android CLI](https://d.android.com/tools/agents/android-cli)。它會印出條款的連結，然後直接安裝，不會要你按同意，所以不用再跑 `sdkmanager --licenses`。它也會在 `~/.android` 底下多放約 260 MB，而且預設會收集使用資料；怎麼關掉，Android CLI 的頁面有寫。
+執行前，請先讀 [Android SDK 條款](https://developer.android.com/studio/terms)。現行的命令列工具（2026 年 12 月確認，24.0 版）裡，`sdkmanager` 會把工作交給較新的 [Android CLI](https://d.android.com/tools/agents/android-cli)。它會印出條款的連結，然後直接安裝，不會要你按同意，所以不用再跑 `sdkmanager --licenses`。它也會在 `~/.android` 底下多放約 260 MB，而且預設會收集使用資料。要關掉的話，執行前在 `~/.androidrc` 放一行 `--no-metrics`（我們用 24.0 版確認過；細節見 Android CLI 的頁面）：`echo --no-metrics >> ~/.androidrc`
 
 第一次建置也要能連網：Gradle、Google Maven、Maven Central 和模型。完整清單和磁碟、記憶體需求，見範例程式的[開發機](https://github.com/kahlali/kahlali-sample/blob/main/docs/details.zh-TW.md#開發機)。
 
