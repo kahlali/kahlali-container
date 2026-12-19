@@ -122,7 +122,7 @@ On RUBIK Pi 3 and Raspberry Pi 5, expect `1`; it is not an error. The host lacks
 - **It is a preview.** This is the first public release, meant for evaluation, and it is not hardened for production.
 - **On boards it is for demonstration and trial.** There is no fixed update schedule. For use in a product that needs ongoing maintenance, write to **contact@kahlali.org** about working together.
 - **No connected screen.** The container's display is virtual; you see it from a computer with [scrcpy](https://github.com/Genymobile/scrcpy).
-- **Not for commercial use as is.** The preview image is signed with the public AOSP test keys, and it cannot go into a product. For commercial customization, write to **contact@kahlali.org**.
+- **Not for commercial use as is.** The preview image is signed with the Kahlali community keys, which every copy of the preview shares, so it cannot go into a product. For commercial customization, write to **contact@kahlali.org**.
 - **No AI-chip acceleration in the container.** Apps run AI inference on the CPU, and neither the GPU nor the AI chip is used for it. The console's model check looks at a model's structure only. Running models with AI-chip acceleration is offered only in the evaluation image and the integrated version, which are installed directly on the device ([Edge AI](#edge-ai)).
 - **No Google Play / GMS**, and none will be added.
 - **The console is plain HTTP.** Keep ports on `127.0.0.1` as in the example. Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).

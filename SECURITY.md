@@ -79,7 +79,7 @@ We list known, unfixed weaknesses here rather than hide them.
 
 - **The web console is plain HTTP.** Bind its port to `127.0.0.1` (as in the README) and use an SSH tunnel for remote access.
 
-- **Signed with AOSP test keys.** Anyone can build an image that looks the same to the Android signature checks. The preview image is not for commercial use as is. For commercial customization, contact us ([Working with us](docs/details.md#working-with-us)); the signing keys are settled there. Re-signing the image yourself is not a way around this (no OS source in this release; LICENSE-IMAGE section 4).
+- **Signed with shared community keys.** The image is signed with the Kahlali community keys (`O=Kahlali, CN=Kahlali Community`), not the AOSP test keys. Every copy of the preview uses the same keys; they are not per-product keys. The preview image is not for commercial use as is. For commercial customization, contact us ([Working with us](docs/details.md#working-with-us)); the signing keys are settled there. Re-signing the image yourself is not a way around this (no OS source in this release; LICENSE-IMAGE section 4).
 
 - **The security patch level string may not reflect the fixes included.** The Android 16 base follows the AOSP security branch; release notes state which bulletins are covered.
 

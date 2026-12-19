@@ -68,7 +68,7 @@ Bringing the app back means that Kahlali starts it again. While locked, the app 
 
 ## What the preview does not do
 
-- It is for evaluation only. It does not have the security hardening that a production deployment needs, it is signed with the AOSP test keys (not for commercial use as is), and it has no automatic updates ([Security notes](details.md#security-notes)).
+- It is for evaluation only. It does not have the security hardening that a production deployment needs, it is signed with the community keys that every copy of the preview shares (not for commercial use as is), and it has no automatic updates ([Security notes](details.md#security-notes)).
 - It has no Google Play / GMS. It has no network (Wi-Fi / cell) location, and the container has no GNSS.
 - Graphics are drawn in software, and nothing appears on a screen connected to the host (HDMI, DisplayPort). Apps run AI inference on the CPU, and neither the board's GPU nor its AI chip is used for it. The console's model check looks at a model's structure only. AI-chip acceleration is offered only in the evaluation image and the integrated version, which are installed directly on the device ([Edge AI](../README.md#edge-ai)).
 - The host manages the network. There is no telephony.
