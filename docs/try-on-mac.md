@@ -8,7 +8,7 @@ The console is the web page where you manage the device. scrcpy is a tool that s
 
 ## What you need
 
-On a Mac, the **host** that runs the container is a Linux VM that colima creates in step 2. **Your computer** is the Mac itself: there you run colima, adb, scrcpy and the browser. Each item comes with its install command. Run it even if you think the tool is already there: Homebrew and `apt` do not reinstall what you already have, and upgrade it if a newer version is available. In the Version column, *tested* means the version we used. It is not a minimum.
+On a Mac, the **host** that runs the container is a Linux VM that colima creates in step 2. **Your computer** is the Mac itself: there you run colima, adb, scrcpy and the browser. Each item comes with its install command. If a tool is already installed, you can skip its line. Homebrew and `apt` upgrade a package when a newer version is available. In the Version column, *tested* means the version we used. It is not a minimum.
 
 ### On the host (the colima VM)
 
@@ -175,6 +175,7 @@ docker context use NAME              # NAME = the one you used before, from the 
 | `docker` cannot reach the daemon | `colima status --profile kahlali`; if the VM is not running, `colima start --profile kahlali`. |
 | The check reports binder missing | Go back to step 3: `modprobe` runs **in the VM** (`colima ssh --profile kahlali`), not on the Mac. |
 | The console does not load | On the Mac, `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080` must print `200`. If not, wait for the boot to finish (step 7: `sys.boot_completed` prints `1`). |
+| Port 8080 or 5555 is already in use (`docker run` says `address already in use`) | Change only the left number of `-p`, for example `-p 127.0.0.1:18080:8080`, then open `http://127.0.0.1:18080` on the Mac. |
 | Android keeps restarting after you changed the boot options (the log shows `Kernel configs could not be fetched`) | The default command reached Docker as one argument. zsh, the Mac's default shell, does not split a variable such as `$CMD` into words. Put the `$(docker image inspect …)` part directly on the `docker run` line, as in the example in [Command line](running.md#command-line-boot-options), or run the commands in bash. |
 | No network in the container after `docker network disconnect` / `connect` | On a running container, `connect` after a `disconnect` fails (`failed to set gateway`). Change the network while the container is stopped: `docker stop kahlali`, then `docker network connect …`, then `docker start kahlali`. |
 | `adb` says `unauthorized` | `docker logs kahlali 2>&1 \| grep "Kahlali adb"`: with a `WARNING`, no key arrived (check the path in `$(cat …)`). Otherwise the key you gave the container is not this Mac's. Recreate the container with the right `adbkey.pub` (`docker rm -f kahlali`, then step 5 again); your data in `kahlali-data` stays. |

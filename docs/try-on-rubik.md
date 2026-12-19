@@ -8,7 +8,7 @@ This guide takes you from a RUBIK Pi 3 with its official Ubuntu 24.04 image to t
 
 ## What you need
 
-You use two machines: the **host** that runs the container (the RUBIK Pi 3), and **your computer**, the one you connect from, which runs adb, scrcpy and a browser. Each item comes with an install command. Run it even if you think the item is there: `apt install` does not reinstall a package that is already installed, and upgrades it when a newer version is available. Where the Version column says "Tested", that is the version we used, not a minimum.
+You use two machines: the **host** that runs the container (the RUBIK Pi 3), and **your computer**, the one you connect from, which runs adb, scrcpy and a browser. Each item comes with an install command. If an item is already installed, you can skip its line. On a host that also runs other services, keep in mind that `apt install` upgrades a package when a newer version is available. Where the Version column says "Tested", that is the version we used, not a minimum.
 
 ### On the host (RUBIK Pi 3)
 
@@ -196,6 +196,7 @@ After `docker stop` and `docker start`, our board came back with the same app, s
 | `docker: permission denied` | You have not logged out and back in after `usermod -aG docker` (step 1). |
 | No "initial admin password" line | The volume is not new: the password was printed on its first start. If you have lost it, see [Password reset](running.md#password-reset). |
 | The console does not load | On the board, `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080` must print `200`. If not, wait for the boot to finish (step 6). On the other computer, check that the SSH tunnel is still open. |
+| Port 8080 or 5555 is already in use (`docker run` says `address already in use`) | Change only the left number of `-p`, for example `-p 127.0.0.1:18080:8080`. Then open `http://127.0.0.1:18080`, and use the same number on both sides of the SSH tunnel: `-L 18080:127.0.0.1:18080`. |
 | `adb` says `unauthorized` | `docker logs kahlali 2>&1 \| grep "Kahlali adb"`: with a `WARNING`, no key arrived. Otherwise the key you gave the container is not the key of the computer that runs adb. Recreate the container with the right key (`docker rm -f kahlali`, then step 4 again); your data in `kahlali-data` stays. |
 | The camera page shows no picture | The camera must be plugged in before the container starts, and no other container may be using it. `sudo fuser /dev/video0` does not see programs inside a container; to check whether anything has the camera open, run `sudo find /proc/[0-9]*/fd -lname '/dev/video*' 2>/dev/null` on the board. Any line it prints means a program has it open; stop the other Kahlali containers first. |
 

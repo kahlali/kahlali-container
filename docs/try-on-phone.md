@@ -8,7 +8,7 @@ Installing the whole Kahlali system on a phone is currently not offered.
 
 ## What you need
 
-Each item comes with its install command. Run it even if you think the tool is already there. In the Version column, *tested* means the version we used. It is not a minimum.
+Each item comes with its install command. If a tool is already installed, you can skip its line. In the Version column, *tested* means the version we used. It is not a minimum.
 
 ### On the phone
 

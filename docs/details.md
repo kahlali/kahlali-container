@@ -144,7 +144,7 @@ We have not built or tested a kernel with these options for the Raspberry Pi 5.
 
 ### What you need
 
-You use two machines, which can be the same one: the **host** that runs the container (the RUBIK Pi 3), and **your computer**, the one you connect from, where you run adb, scrcpy and the browser. Each item comes with its install command. Run it even if you think the tool is already there: `apt install` does not reinstall a package you already have, and upgrades it if a newer version is available. In the Version column, *tested* means the version we used. It is not a minimum. The hardware, disk and network needs are in [Requirements](#requirements).
+You use two machines, which can be the same one: the **host** that runs the container (the RUBIK Pi 3), and **your computer**, the one you connect from, where you run adb, scrcpy and the browser. Each item comes with its install command. If a tool is already installed, you can skip its line. On a host that also runs other services, keep in mind that `apt install` upgrades a package when a newer version is available. In the Version column, *tested* means the version we used. It is not a minimum. The hardware, disk and network needs are in [Requirements](#requirements).
 
 **On the host (RUBIK Pi 3).** The official Ubuntu 24.04 image, installed with the board vendor's instructions. Your user must be able to run `sudo`.
 

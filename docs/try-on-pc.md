@@ -6,7 +6,7 @@ This guide takes you from an x86_64 computer with Ubuntu 24.04 to the Kahlali co
 
 ## What you need
 
-You use two machines, which can be the same one: the **host** that runs the container (this PC), and **your computer**, the one you connect from, where you run adb, scrcpy and the browser. Each item comes with its install command. Run it even if you think the tool is already there: `apt install` does not reinstall a package you already have, and upgrades it if a newer version is available. In the Version column, *tested* means the version we used. It is not a minimum.
+You use two machines, which can be the same one: the **host** that runs the container (this PC), and **your computer**, the one you connect from, where you run adb, scrcpy and the browser. Each item comes with its install command. If a tool is already installed, you can skip its line. On a host that also runs other services, keep in mind that `apt install` upgrades a package when a newer version is available. In the Version column, *tested* means the version we used. It is not a minimum.
 
 ### On the host (this PC)
 
@@ -181,6 +181,7 @@ docker start kahlali                 # start again
 docker rm -f kahlali                 # remove the container (the volume stays)
 docker volume rm kahlali-data        # delete apps, settings and the admin account too: cannot be undone
 sudo rm -r /var/lib/kahlali/kahlali     # delete the password-reset folder from step 5 too
+sudo rmdir /var/lib/kahlali             # and its empty parent folder (skip if other containers on this host use it)
 docker image rm ghcr.io/kahlali/kahlali-container:1.1.0-a16-user   # delete the image too (frees about 3.1 GB; docker pull brings it back)
 ```
 
@@ -194,5 +195,6 @@ docker image rm ghcr.io/kahlali/kahlali-container:1.1.0-a16-user   # delete the 
 | "Ubuntu 6.8/6.11 binder bug" is `MISSING` | This kernel is not built with `CONFIG_INIT_STACK_ALL_ZERO=y`; Android processes crash at random and the image cannot work around it. Use the Ubuntu generic kernel, or change the kernel as the `fix:` line says. |
 | No "initial admin password" line | The volume is not new: the password was printed on its first start. If you have lost it, see [Password reset](running.md#password-reset). |
 | The console does not load | `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080` on the host must print `200`. If not, wait for the boot to finish (step 7: `sys.boot_completed` prints `1`). From another computer, check that the SSH tunnel is still open. |
+| Port 8080 or 5555 is already in use (`docker run` says `address already in use`) | Change only the left number of `-p`, for example `-p 127.0.0.1:18080:8080`. Then open `http://127.0.0.1:18080`, and use the same number on both sides of the SSH tunnel: `-L 18080:127.0.0.1:18080`. |
 | No network in the container after `docker network disconnect` / `connect` | On a running container, `connect` after a `disconnect` fails (`failed to set gateway`). Change the network while the container is stopped: `docker stop kahlali`, then `docker network connect …`, then `docker start kahlali`. |
 | `adb` says `unauthorized` | `docker logs kahlali 2>&1 \| grep "Kahlali adb"`: with a `WARNING`, no key arrived (check the path in `$(cat …)`). Otherwise the key you gave the container is not the key of the computer that runs adb. Recreate the container with the right `adbkey.pub` (`docker rm -f kahlali`, then step 5 again); your data in `kahlali-data` stays. |
