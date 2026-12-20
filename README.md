@@ -99,7 +99,7 @@ You can try Kahlali on a board or on a computer. On a phone you can try only the
 | RUBIK Pi 3, official Ubuntu 24.04 image | Evaluating on a board | Every [Quick start](docs/details.md#quick-start) step, from a fresh install (pre-release test build, 2026-12-04). Step by step from start to finish: [Try on a RUBIK Pi 3](docs/try-on-rubik.md) | Demonstration and trial. Host check result `1` (reduced features; see below) |
 | Raspberry Pi 5, Raspberry Pi OS (Debian 13) | Evaluating on a board | Every step of [Try on a Raspberry Pi 5](docs/try-on-pi5.md), with a USB camera (pre-release test build, 2026-12-12). The OS and Docker were already installed | Demonstration and trial. 16 KB memory pages. Host check result `1` (reduced features; see below) |
 | x86_64 PC, Ubuntu 24.04 | Trying it and developing on a computer | Every step of [Try on a PC](docs/try-on-pc.md) (2026-11-21, earlier test build) | Trial only. No ARM translation |
-| Mac with Apple silicon, colima | Trying it and developing on a computer | [Try on a Mac](docs/try-on-mac.md), on our own Mac setup. Not repeated from a fresh VM | Trial only. No USB camera |
+| Mac with Apple silicon, colima | Trying it and developing on a computer | [Try on a Mac](docs/try-on-mac.md). We followed it from a fresh colima VM on 2026-12-21, with the public 1.1.0 release | Trial only. No USB camera |
 
 These platforms are for evaluation and demonstration only, not for commercial products ([Main limitations](#main-limitations)).
 

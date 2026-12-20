@@ -99,7 +99,7 @@ Android 原本是為旁邊有人的設備設計的：你的應用程式崩潰或
 | RUBIK Pi 3，官方 Ubuntu 24.04 映像 | 在板子上評估 | 從全新安裝走完[快速開始](docs/details.zh-TW.md#快速開始)每一步（公開前的測試版，2026-12-04）。從頭到尾照做的步驟：[在 RUBIK Pi 3 上試用](docs/try-on-rubik.zh-TW.md) | 展示與試用。主機檢查結果 `1`（少部分功能，見下方） |
 | Raspberry Pi 5，Raspberry Pi OS（Debian 13） | 在板子上評估 | 走完[在 Raspberry Pi 5 上試用](docs/try-on-pi5.zh-TW.md)每一步，含 USB 相機（公開前的測試版，2026-12-12）。作業系統和 Docker 是本來就裝好的 | 展示與試用。16 KB 記憶體分頁。主機檢查結果 `1`（少部分功能，見下方） |
 | x86_64 PC，Ubuntu 24.04 | 在電腦上試用、開發 | 走完[在 PC 上試用](docs/try-on-pc.zh-TW.md)每一步（2026-11-21，更早的測試版） | 只供試用。沒有 ARM 轉譯 |
-| Apple silicon 的 Mac，colima | 在電腦上試用、開發 | [在 Mac 上試用](docs/try-on-mac.zh-TW.md)，在我們自己的 Mac 環境上。沒有從全新虛擬機重做 | 只供試用。不支援 USB 相機 |
+| Apple silicon 的 Mac，colima | 在電腦上試用、開發 | [在 Mac 上試用](docs/try-on-mac.zh-TW.md)。2026-12-21 從全新的 colima VM 照著做過一次，用的是公開的 1.1.0 版 | 只供試用。不支援 USB 相機 |
 
 這些平台只用來評估和展示，不是給商用產品用的（見[主要限制](#主要限制)）。
 
