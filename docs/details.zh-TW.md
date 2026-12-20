@@ -268,7 +268,7 @@ docker image rm ghcr.io/kahlali/kahlali-container:1.1.0-a16-user   # delete the 
 
 社群版沒有自動更新，發版也沒有固定時程（見[主要限制](../README.zh-TW.md#主要限制)）。每一版都是固定版號和 digest 的容器映像。版本說明會列出 Android 安全修補等級、修掉的問題（CVE）、AI 平台資料的版本、映像 digest 和對應的原始碼。每一版都附有簽過章的版本清單（manifest）；簽章驗不過，`kahlali-update.sh` 就不會更新。
 
-**需要準備。** `kahlali-update.sh` 要在跑容器的那台 Linux 主機上執行。在 Mac 上，這台主機是 colima 的 VM：先用 `colima ssh --profile kahlali` 進去，這一節的指令都在 VM 裡跑。在 Mac 終端機跑會失敗，因為資料 volume 在 VM 裡，腳本也用到 GNU 工具。主機上要有：
+**需要準備。** `kahlali-update.sh` 要在跑容器的那台 Linux 主機上執行。在 Mac 上，這台主機是 colima 的 VM：先用 `colima ssh --profile kahlali` 進去，再 `cd ~` 到 VM 的家目錄（[在 Mac 上試用](try-on-mac.zh-TW.md)第 4 步放 `host-preflight.sh` 的地方），這一節的指令都在 VM 裡跑。在 Mac 終端機跑會失敗，因為資料 volume 在 VM 裡，腳本也用到 GNU 工具。主機上要有：
 
 | 軟體 | 怎麼裝（Ubuntu、Debian、Raspberry Pi OS） | 版本 |
 |---|---|---|

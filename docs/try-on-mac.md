@@ -21,7 +21,7 @@ On a Mac, the **host** that runs the container is a Linux VM that colima creates
 | binder module | Step 3: `sudo apt install linux-modules-extra-$(uname -r)` in the VM | Must match the VM's kernel; the command picks it |
 | curl and less | Step 3: `sudo apt install curl less` in the VM. Step 4 uses them. | The Ubuntu 24.04 package |
 
-Later, `kahlali-update.sh` ([Updating](details.md#updating-and-rolling-back)) and the password reset tool ([Password reset](running.md#password-reset)) also run in the VM, not in a Mac terminal. Open it with `colima ssh --profile kahlali`.
+Later, `kahlali-update.sh` ([Updating](details.md#updating-and-rolling-back)) and the password reset tool ([Password reset](running.md#password-reset)) also run in the VM, not in a Mac terminal. Open it with `colima ssh --profile kahlali`, then `cd ~` as in step 4.
 
 ### On your computer (this Mac)
 
@@ -84,9 +84,10 @@ grep -w binder /proc/filesystems                                     # must show
 
 ## 4. Check the VM (read-only, changes nothing)
 
-Still in the VM:
+Still in the VM. Go to the VM's own home folder first: `colima ssh` opens in a folder of your Mac, and a download there lands on the Mac.
 
 ```sh
+cd ~                              # the VM's own home folder (colima ssh opens in a Mac folder)
 curl -fsSLO https://github.com/kahlali/kahlali-container/releases/latest/download/host-preflight.sh
 less host-preflight.sh            # read it before you run it
 sudo sh host-preflight.sh         # 0 = ready, 1 = ready with reduced features, 2 = cannot run
@@ -162,7 +163,7 @@ docker rm -f kahlali                 # remove the container (the volume stays)
 docker volume rm kahlali-data        # delete apps, settings and the admin account too: cannot be undone
 colima ssh --profile kahlali -- sudo rm -r /var/lib/kahlali/kahlali   # delete the password-reset folder from step 5 too
 docker image rm ghcr.io/kahlali/kahlali-container:1.1.0-a16-user   # delete the image too (frees about 2 to 3 GB in the VM; docker pull brings it back)
-colima delete --profile kahlali      # delete the whole VM with every image and volume in it: cannot be undone
+colima delete --data --profile kahlali   # delete the VM; --data also deletes the images and volumes in it (without it they stay on the Mac): cannot be undone
 docker context ls                    # after deleting the VM: list the docker contexts (the one in use is marked *)
 docker context use NAME              # NAME = the one you used before, from the docker context ls list above
 ```

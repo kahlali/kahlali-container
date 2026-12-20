@@ -268,7 +268,7 @@ On a Mac, switch the input source to an English one, such as ABC, before you typ
 
 The community edition has no automatic updates, and releases have no fixed schedule ([Main limitations](../README.md#main-limitations)). Each release is a container image with a fixed version and digest. The release notes list the Android security patch level, the fixed issues (CVEs), the version of the AI platform data, the image digest and the corresponding source. Each release has a signed manifest, and `kahlali-update.sh` refuses an update whose signature does not verify.
 
-**What you need.** Run `kahlali-update.sh` on the Linux host that runs the container. On a Mac, that host is the colima VM: open it with `colima ssh --profile kahlali` and run every command of this section there. In a Mac terminal the script fails, because the data volume lives in the VM and the script uses GNU tools. On the host you need:
+**What you need.** Run `kahlali-update.sh` on the Linux host that runs the container. On a Mac, that host is the colima VM: open it with `colima ssh --profile kahlali`, run `cd ~` (the VM's home folder, where step 4 of the [Mac guide](try-on-mac.md) puts `host-preflight.sh`), and run every command of this section there. In a Mac terminal the script fails, because the data volume lives in the VM and the script uses GNU tools. On the host you need:
 
 | Software | How to install (Ubuntu, Debian, Raspberry Pi OS) | Version |
 |---|---|---|

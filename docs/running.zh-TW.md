@@ -250,7 +250,7 @@ docker logs kahlali 2>&1 | grep CEL_ADMIN_PASSWORD_FILE   # first admin password
 
 ## 密碼重設
 
-主機上的 root 隨時可以放一組一次性密碼。第一次啟動前放，會取代隨機密碼。之後放，會重設 `admin` 的密碼。bootstrap 目錄 `/var/lib/kahlali/kahlali/bootstrap`，就是放密碼的地方。主機上要有 root 權限（`sudo`）、bash 和 curl。在 Mac 上，主機是 colima 的 VM：`sudo install` 和 `kahlali-bootstrap-pw.sh` 那幾行要在 VM 裡跑（`colima ssh --profile kahlali`），不是在 Mac 終端機，因為 Docker 和這個目錄都在 VM 裡。
+主機上的 root 隨時可以放一組一次性密碼。第一次啟動前放，會取代隨機密碼。之後放，會重設 `admin` 的密碼。bootstrap 目錄 `/var/lib/kahlali/kahlali/bootstrap`，就是放密碼的地方。主機上要有 root 權限（`sudo`）、bash 和 curl。在 Mac 上，主機是 colima 的 VM：`sudo install` 和 `kahlali-bootstrap-pw.sh` 那幾行要在 VM 裡跑（`colima ssh --profile kahlali` 進去後先 `cd ~`），不是在 Mac 終端機，因為 Docker 和這個目錄都在 VM 裡。
 
 如果容器是照[快速開始](details.zh-TW.md#快速開始)、[PC](try-on-pc.zh-TW.md)、[Raspberry Pi 5](try-on-pi5.zh-TW.md)、[Mac](try-on-mac.zh-TW.md) 教學或這一頁的 `docker run` 啟動的，這個目錄已經掛在 `/cel/bootstrap`，直接跳到下面的工具。
 

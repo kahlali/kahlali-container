@@ -21,7 +21,7 @@ Kahlali 需要 binder。binder 是 Linux kernel 裡的一部分，Android 的程
 | binder 模組 | 第 3 步，在 VM 裡：`sudo apt install linux-modules-extra-$(uname -r)` | 要跟 VM 的 kernel 一致，指令會自己選 |
 | curl 與 less | 第 3 步，在 VM 裡：`sudo apt install curl less`。第 4 步會用到。 | Ubuntu 24.04 的套件 |
 
-之後的 `kahlali-update.sh`（[更新](details.zh-TW.md#更新與退回)）和密碼重設工具（[密碼重設](running.zh-TW.md#密碼重設)）也都在 VM 裡跑，不是在 Mac 終端機。用 `colima ssh --profile kahlali` 進去。
+之後的 `kahlali-update.sh`（[更新](details.zh-TW.md#更新與退回)）和密碼重設工具（[密碼重設](running.zh-TW.md#密碼重設)）也都在 VM 裡跑，不是在 Mac 終端機。用 `colima ssh --profile kahlali` 進去，再照第 4 步先 `cd ~`。
 
 ### 你的電腦要有（這台 Mac）
 
@@ -84,9 +84,10 @@ grep -w binder /proc/filesystems                                     # must show
 
 ## 4. 檢查 VM（唯讀，不改任何東西）
 
-還在 VM 裡：
+還在 VM 裡。先到 VM 自己的家目錄：`colima ssh` 一進去是在 Mac 的資料夾，在那裡下載，檔案會存到 Mac 上。
 
 ```sh
+cd ~                              # the VM's own home folder (colima ssh opens in a Mac folder)
 curl -fsSLO https://github.com/kahlali/kahlali-container/releases/latest/download/host-preflight.sh
 less host-preflight.sh            # read it before you run it
 sudo sh host-preflight.sh         # 0 = ready, 1 = ready with reduced features, 2 = cannot run
@@ -164,7 +165,7 @@ docker rm -f kahlali                 # remove the container (the volume stays)
 docker volume rm kahlali-data        # delete apps, settings and the admin account too: cannot be undone
 colima ssh --profile kahlali -- sudo rm -r /var/lib/kahlali/kahlali   # delete the password-reset folder from step 5 too
 docker image rm ghcr.io/kahlali/kahlali-container:1.1.0-a16-user   # delete the image too (frees about 2 to 3 GB in the VM; docker pull brings it back)
-colima delete --profile kahlali      # delete the whole VM with every image and volume in it: cannot be undone
+colima delete --data --profile kahlali   # delete the VM; --data also deletes the images and volumes in it (without it they stay on the Mac): cannot be undone
 docker context ls                    # after deleting the VM: list the docker contexts (the one in use is marked *)
 docker context use NAME              # NAME = the one you used before, from the docker context ls list above
 ```

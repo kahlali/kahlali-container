@@ -250,7 +250,7 @@ The file may not be readable, or it may not be one line of 8–128 printable ASC
 
 ## Password reset
 
-Root on the host can put a one-time password in place at any time. Before the first start, it replaces the random password. Later, it resets the `admin` password. The bootstrap directory `/var/lib/kahlali/kahlali/bootstrap` is where you put it. You need root (`sudo`), bash and curl on the host. On a Mac, the host is the colima VM: run the `sudo install` and `kahlali-bootstrap-pw.sh` lines in the VM (`colima ssh --profile kahlali`), not in a Mac terminal, because Docker and the directory are in the VM.
+Root on the host can put a one-time password in place at any time. Before the first start, it replaces the random password. Later, it resets the `admin` password. The bootstrap directory `/var/lib/kahlali/kahlali/bootstrap` is where you put it. You need root (`sudo`), bash and curl on the host. On a Mac, the host is the colima VM: run the `sudo install` and `kahlali-bootstrap-pw.sh` lines in the VM (`colima ssh --profile kahlali`, then `cd ~`), not in a Mac terminal, because Docker and the directory are in the VM.
 
 If you started the container with the `docker run` from the [Quick start](details.md#quick-start), the [PC](try-on-pc.md), [Raspberry Pi 5](try-on-pi5.md) or [Mac](try-on-mac.md) guide, or this page, the directory is already mounted at `/cel/bootstrap`. Go straight to the tool below.
 
